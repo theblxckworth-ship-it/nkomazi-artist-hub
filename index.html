@@ -369,5 +369,69 @@ document.getElementById("artistForm").addEventListener("submit",function(e){
   window.location.href="mailto:?subject="+subject+"&body="+body;
 });
 </script>
+
+<!-- NKOMAZI VLOG MUSIC SUBMISSIONS HUB -->
+<section id="music-submissions" style="background:#080808;color:#fff;padding:45px 20px;text-align:center;font-family:Arial,sans-serif;">
+  <h2 style="font-size:30px;letter-spacing:2px;">MUSIC SUBMISSIONS</h2>
+  <p style="color:#aaa;">YOUR MUSIC. YOUR CHOICE. YOUR STAGE.</p>
+  <p>Drop your music now. Let the world hear you.</p>
+
+  <form id="musicForm" style="max-width:500px;margin:25px auto;text-align:left;">
+    <label>Artist name</label>
+    <input id="artistName" required placeholder="Your artist name" style="width:100%;padding:14px;margin:8px 0 18px;box-sizing:border-box;">
+
+    <label>Email address</label>
+    <input id="artistEmail" type="email" required placeholder="Your email" style="width:100%;padding:14px;margin:8px 0 18px;box-sizing:border-box;">
+
+    <label>Music link</label>
+    <input id="musicLink" type="url" required placeholder="YouTube, Audiomack or Spotify link" style="width:100%;padding:14px;margin:8px 0 18px;box-sizing:border-box;">
+
+    <label>Message</label>
+    <textarea id="artistMessage" placeholder="Tell us about your music" style="width:100%;padding:14px;margin:8px 0 18px;box-sizing:border-box;"></textarea>
+
+    <button type="submit" style="width:100%;padding:16px;background:white;color:black;font-weight:bold;border:0;">
+      SUBMIT MY MUSIC
+    </button>
+    <p id="submissionStatus"></p>
+  </form>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+document.getElementById("musicForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const status = document.getElementById("submissionStatus");
+  status.textContent = "Submitting...";
+
+  const { data: { session } } = await supabaseClient.auth.getSession();
+
+  const { error } = await supabaseClient
+    .from("music_submissions")
+    .insert([{
+      user_id: session?.user?.id ?? null,
+      artist_name: document.getElementById("artistName").value.trim(),
+      email: document.getElementById("artistEmail").value.trim(),
+      music_link: document.getElementById("musicLink").value.trim(),
+      message: document.getElementById("artistMessage").value.trim()
+    }]);
+
+  if (error) {
+    status.textContent = "Submission failed: " + error.message;
+  } else {
+    status.textContent = "Success! Your music has been submitted.";
+    document.getElementById("musicForm").reset();
+  }
+});
+</script>
+
 </body>
 </html>
