@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>NKOMAZI VLOG | THE ARTIST HUB</title>
+<meta name="description" content="Your music. Your choice. Your stage. The home of independent music and talent.">
+
+<style>
+:root {
+  --black:#050505;
+  --panel:#101010;
+  --silver:#d7d7d7;
+  --muted:#999;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:white;
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+header{
+  position:sticky;top:0;z-index:99;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;
+  padding:18px 7%;
+  background:rgba(5,5,5,.94);
+  border-bottom:1px solid #292929;
+  backdrop-filter:blur(15px);
+}
+.logo{
+  font-size:24px;font-weight:1000;
+  letter-spacing:2px;
+}
+.logo span{
+  background:linear-gradient(120deg,#fff,#777,#fff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{
+  font-size:11px;font-weight:bold;
+  letter-spacing:1px;color:#ccc;
+}
+nav a:hover{color:white}
+.hero{
+  min-height:680px;
+  display:flex;align-items:center;
+  padding:90px 8%;
+  position:relative;
+  background:
+  linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.2) 100%),
+  url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1800") center/cover;
+}
+.hero:after{
+  content:"";position:absolute;bottom:0;left:0;
+  width:100%;height:150px;
+  background:linear-gradient(transparent,#050505);
+}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.kicker{
+  color:#bbb;font-size:11px;
+  letter-spacing:6px;font-weight:bold;
+}
+h1{
+  font-size:clamp(48px,9vw,105px);
+  line-height:.91;letter-spacing:-4px;
+  font-weight:1000;margin:28px 0;
+  text-transform:uppercase;
+}
+.chrome{
+  background:linear-gradient(180deg,#fff 10%,#999 35%,#fff 50%,#555 70%,#ddd 90%);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{
+  color:#ddd;max-width:550px;
+  font-size:17px;margin-bottom:30px;
+}
+.button{
+  display:inline-block;padding:15px 25px;
+  margin:5px 8px 5px 0;
+  background:linear-gradient(120deg,#fff,#aaa);
+  color:#000;font-size:12px;
+  font-weight:1000;letter-spacing:1px;
+  border:1px solid white;
+  transition:.25s;
+}
+.button:hover{
+  background:transparent;color:white;
+  transform:translateY(-3px);
+}
+.button.dark{
+  background:transparent;color:white;
+}
+.ticker{
+  overflow:hidden;white-space:nowrap;
+  padding:17px 0;background:#eee;color:#080808;
+  font-size:15px;font-weight:1000;
+  letter-spacing:4px;
+}
+.ticker span{padding-right:45px}
+section{padding:90px 8%}
+.heading{text-align:center;margin-bottom:45px}
+.heading small{
+  color:#aaa;letter-spacing:5px;
+  font-size:10px;font-weight:bold;
+}
+.heading h2{
+  font-size:clamp(32px,6vw,62px);
+  line-height:1.05;font-weight:1000;
+  margin:12px 0;
+}
+.heading p{color:#999}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.card{
+  background:linear-gradient(145deg,#181818,#090909);
+  border:1px solid #292929;
+  transition:.3s;overflow:hidden;
+}
+.card:hover{
+  transform:translateY(-8px);
+  border-color:#aaa;
+}
+.card img{
+  width:100%;height:250px;
+  object-fit:cover;filter:grayscale(100%);
+  display:block;transition:.4s;
+}
+.card:hover img{filter:grayscale(0);transform:scale(1.04)}
+.card-body{padding:23px}
+.card small{color:#888;letter-spacing:3px;font-size:10px}
+.card h3{font-size:22px;font-weight:1000;margin:8px 0}
+.card p{font-size:14px;color:#aaa}
+.stage{
+  text-align:center;
+  background:
+  linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.92)),
+  url("https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1600") center/cover;
+  border-top:1px solid #333;
+  border-bottom:1px solid #333;
+}
+.stage h2{
+  font-size:clamp(42px,8vw,85px);
+  font-weight:1000;line-height:1;
+}
+.stage p{
+  color:#ccc;max-width:620px;
+  margin:20px auto 30px;
+}
+.statement{
+  background:#e9e9e9;color:#050505;
+  text-align:center;padding:70px 8%;
+}
+.statement h2{
+  font-size:clamp(30px,6vw,65px);
+  font-weight:1000;line-height:1;
+}
+.statement p{
+  margin-top:15px;letter-spacing:4px;
+  font-size:11px;font-weight:bold;
+}
+.submit{background:#0d0d0d}
+form{
+  max-width:650px;margin:auto;
+  display:grid;gap:15px;
+}
+input,select,textarea{
+  width:100%;padding:17px;
+  color:white;background:#080808;
+  border:1px solid #444;
+  font-size:15px;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:white}
+textarea{min-height:120px;resize:vertical}
+form button{cursor:pointer}
+#message{color:#ccc;text-align:center;font-size:13px}
+footer{
+  padding:55px 8%;text-align:center;
+  background:#030303;border-top:1px solid #292929;
+}
+footer .logo{font-size:28px;margin-bottom:12px}
+footer p{font-size:12px;color:#888;margin:7px}
+.social{margin-top:20px;color:#ddd;font-size:12px;letter-spacing:2px}
+@media(max-width:650px){
+ header{flex-direction:column;padding:15px}
+ nav{justify-content:center;gap:13px}
+ .hero{min-height:610px;padding:70px 7%}
+ h1{letter-spacing:-2px}
+ section{padding:70px 7%}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <a class="logo" href="#home">NKOMAZI <span>VLOG.</span></a>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#artists">ARTISTS</a>
+    <a href="#stage">LIVE STAGE</a>
+    <a href="#about">ABOUT</a>
+    <a href="#submit">SUBMIT MUSIC</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="kicker">INDEPENDENT MUSIC • GLOBAL CULTURE</div>
+    <h1>YOUR MUSIC.<br><span class="chrome">YOUR CHOICE.</span><br>YOUR STAGE.</h1>
+    <p>
+      This is more than a platform. This is a movement.
+      Discover the next generation of artists, sounds,
+      performers and music culture.
+    </p>
+    <a href="#submit" class="button">DROP YOUR MUSIC NOW ↗</a>
+    <a href="#artists" class="button dark">EXPLORE THE MOVEMENT</a>
+  </div>
+</section>
+
+<div class="ticker">
+  <span>★ YOUR MUSIC. YOUR CHOICE. YOUR STAGE.</span>
+  <span>★ TALENT HAS NO LIMITS.</span>
+  <span>★ FROM THE STREETS TO THE WORLD.</span>
+</div>
+
+<section id="artists">
+  <div class="heading">
+    <small>DISCOVER THE NEXT BIG THING</small>
+    <h2>THE ARTIST SPOTLIGHT.</h2>
+    <p>Fresh talent deserves a global stage.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900" alt="Singer performing">
+      <div class="card-body">
+        <small>01 / NEW VOICES</small>
+        <h3>UPCOMING ARTISTS</h3>
+        <p>Meet the independent artists building tomorrow's sound.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=900" alt="Music festival crowd">
+      <div class="card-body">
+        <small>02 / FRESH SOUND</small>
+        <h3>NEW RELEASES</h3>
+        <p>New tracks, fresh projects and sounds worth discovering.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900" alt="DJ performing">
+      <div class="card-body">
+        <small>03 / BEHIND THE SOUND</small>
+        <h3>DJS & PRODUCERS</h3>
+        <p>Respect the creators moving the culture forward.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="stage" id="stage">
+  <div class="kicker">LIGHTS. CAMERA. ENERGY.</div>
+  <h2>OWN THE<br><span class="chrome">STAGE.</span></h2>
+  <p>
+    Live performances. Music videos. Artist stories.
+    We want to see the talent, the passion and the people
+    making the culture move.
+  </p>
+  <a href="#submit" class="button">GET FEATURED ↗</a>
+</section>
+
+<section id="about">
+  <div class="heading">
+    <small>THIS IS NKOMAZI VLOG</small>
+    <h2>MORE THAN MUSIC.</h2>
+    <p>A platform for talent, creativity and opportunity.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="card-body">
+      <small>01</small><h3>ARTIST PROMOTION</h3>
+      <p>Give your music an opportunity to reach new listeners.</p>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <small>02</small><h3>VISUAL CULTURE</h3>
+      <p>Showcase music videos, creative projects and visuals.</p>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <small>03</small><h3>LIVE TALENT</h3>
+      <p>Celebrate performers, DJs and the music community.</p>
+    </div></div>
+  </div>
+</section>
+
+<div class="statement">
+  <h2>DON'T JUST MAKE MUSIC.<br>MAKE HISTORY.</h2>
+  <p>THE WORLD NEEDS TO HEAR YOU.</p>
+</div>
+
+<section class="submit" id="submit">
+  <div class="heading">
+    <small>YOUR MOMENT STARTS HERE</small>
+    <h2>DROP YOUR MUSIC.</h2>
+    <p>Send your music link and introduce yourself to Nkomazi Vlog.</p>
+  </div>
+
+  <form id="artistForm">
+    <input id="artistName" type="text" placeholder="ARTIST / STAGE NAME" required>
+    <input id="artistEmail" type="email" placeholder="EMAIL ADDRESS" required>
+    <select id="genre" required>
+      <option value="">SELECT YOUR GENRE</option>
+      <option>Hip Hop</option>
+      <option>Amapiano</option>
+      <option>Afro Pop</option>
+      <option>Gqom</option>
+      <option>House</option>
+      <option>R&B</option>
+      <option>Gospel</option>
+      <option>Maskandi</option>
+      <option>Other</option>
+    </select>
+    <input id="musicLink" type="url" placeholder="YOUR AUDIOMACK / YOUTUBE / SPOTIFY LINK" required>
+    <textarea id="bio" placeholder="TELL US YOUR STORY..."></textarea>
+    <button class="button" type="submit">SEND MY MUSIC ↗</button>
+    <p id="message"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="logo">NKOMAZI <span class="chrome">VLOG.</span></div>
+  <p>YOUR MUSIC. YOUR CHOICE. YOUR STAGE.</p>
+  <div class="social">MUSIC • CULTURE • TALENT • MOVEMENT</div>
+  <p>© 2026 NKOMAZI VLOG. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+document.getElementById("artistForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const artist=document.getElementById("artistName").value;
+  const email=document.getElementById("artistEmail").value;
+  const genre=document.getElementById("genre").value;
+  const link=document.getElementById("musicLink").value;
+  const bio=document.getElementById("bio").value;
+
+  const subject=encodeURIComponent("Music Submission - "+artist);
+  const body=encodeURIComponent(
+    "Artist: "+artist+
+    "\nEmail: "+email+
+    "\nGenre: "+genre+
+    "\nMusic link: "+link+
+    "\nArtist story: "+bio
+  );
+
+  document.getElementById("message").textContent=
+    "Opening your email app to prepare your submission...";
+
+  window.location.href="mailto:?subject="+subject+"&body="+body;
+});
+</script>
+</body>
+</html>
