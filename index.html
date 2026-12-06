@@ -365,7 +365,7 @@ document.getElementById("artistForm").addEventListener("submit",function(e){
 
   document.getElementById("message").textContent=
     "Opening your email app to prepare your submission...";
-
+window.location.href="mailto:?subject="+subject+"&body="+body;
   window.location.href="mailto:?subject="+subject+"&body="+body;
 });
 </script>
