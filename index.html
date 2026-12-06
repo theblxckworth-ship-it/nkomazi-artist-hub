@@ -6,478 +6,268 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050505">
 <title>NKOMAZI VLOG | THE ARTIST HUB</title>
-<meta name="description" content="Your music. Your choice. Your stage. The home of independent music and talent.">
+<meta name="description" content="Your music. Your choice. Your stage.">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --black:#050505;
-  --panel:#101010;
-  --silver:#d7d7d7;
-  --muted:#999;
-  --white:#fff;
-}
+:root{--black:#050505;--panel:#101010;--silver:#d7d7d7}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  background:var(--black);
-  color:white;
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
-}
+body{background:var(--black);color:white;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
-header{
-  position:sticky;top:0;z-index:99;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:20px;
-  padding:18px 7%;
-  background:rgba(5,5,5,.94);
-  border-bottom:1px solid #292929;
-  backdrop-filter:blur(15px);
-}
-.logo{
-  font-size:24px;font-weight:1000;
-  letter-spacing:2px;
-}
-.logo span{
-  background:linear-gradient(120deg,#fff,#777,#fff);
-  -webkit-background-clip:text;
-  color:transparent;
-}
+header{position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 7%;background:rgba(5,5,5,.94);border-bottom:1px solid #292929;backdrop-filter:blur(15px)}
+.logo{font-size:24px;font-weight:1000;letter-spacing:2px}
+.logo span{background:linear-gradient(120deg,#fff,#777,#fff);-webkit-background-clip:text;color:transparent}
 nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{
-  font-size:11px;font-weight:bold;
-  letter-spacing:1px;color:#ccc;
-}
+nav a{font-size:11px;font-weight:bold;letter-spacing:1px;color:#ccc}
 nav a:hover{color:white}
-.hero{
-  min-height:680px;
-  display:flex;align-items:center;
-  padding:90px 8%;
-  position:relative;
-  background:
-  linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.2) 100%),
-  url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1800") center/cover;
-}
-.hero:after{
-  content:"";position:absolute;bottom:0;left:0;
-  width:100%;height:150px;
-  background:linear-gradient(transparent,#050505);
-}
+.hero{min-height:680px;display:flex;align-items:center;padding:90px 8%;position:relative;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.2) 100%),url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1800") center/cover}
+.hero:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:150px;background:linear-gradient(transparent,#050505)}
 .hero-content{position:relative;z-index:2;max-width:800px}
-.kicker{
-  color:#bbb;font-size:11px;
-  letter-spacing:6px;font-weight:bold;
-}
-h1{
-  font-size:clamp(48px,9vw,105px);
-  line-height:.91;letter-spacing:-4px;
-  font-weight:1000;margin:28px 0;
-  text-transform:uppercase;
-}
-.chrome{
-  background:linear-gradient(180deg,#fff 10%,#999 35%,#fff 50%,#555 70%,#ddd 90%);
-  -webkit-background-clip:text;
-  color:transparent;
-}
-.hero p{
-  color:#ddd;max-width:550px;
-  font-size:17px;margin-bottom:30px;
-}
-.button{
-  display:inline-block;padding:15px 25px;
-  margin:5px 8px 5px 0;
-  background:linear-gradient(120deg,#fff,#aaa);
-  color:#000;font-size:12px;
-  font-weight:1000;letter-spacing:1px;
-  border:1px solid white;
-  transition:.25s;
-  cursor:pointer;
-}
-.button:hover{
-  background:transparent;color:white;
-  transform:translateY(-3px);
-}
-.button.dark{
-  background:transparent;color:white;
-}
-.button:disabled{
-  opacity:.5;
-  cursor:not-allowed;
-}
-.ticker{
-  overflow:hidden;white-space:nowrap;
-  padding:17px 0;background:#eee;color:#080808;
-  font-size:15px;font-weight:1000;
-  letter-spacing:4px;
-}
+.kicker{color:#bbb;font-size:11px;letter-spacing:6px;font-weight:bold}
+h1{font-size:clamp(48px,9vw,105px);line-height:.91;letter-spacing:-4px;font-weight:1000;margin:28px 0;text-transform:uppercase}
+.chrome{background:linear-gradient(180deg,#fff 10%,#999 35%,#fff 50%,#555 70%,#ddd 90%);-webkit-background-clip:text;color:transparent}
+.hero p{color:#ddd;max-width:550px;font-size:17px;margin-bottom:30px}
+.button{display:inline-block;padding:15px 25px;margin:5px 8px 5px 0;background:linear-gradient(120deg,#fff,#aaa);color:#000;font-size:12px;font-weight:1000;letter-spacing:1px;border:1px solid white;transition:.25s;cursor:pointer}
+.button:hover{background:transparent;color:white;transform:translateY(-3px)}
+.button.dark{background:transparent;color:white}
+.button:disabled{opacity:.5;cursor:not-allowed}
+.ticker{overflow:hidden;white-space:nowrap;padding:17px 0;background:#eee;color:#080808;font-size:15px;font-weight:1000;letter-spacing:4px}
 .ticker span{padding-right:45px}
 section{padding:90px 8%}
 .heading{text-align:center;margin-bottom:45px}
-.heading small{
-  color:#aaa;letter-spacing:5px;
-  font-size:10px;font-weight:bold;
-}
-.heading h2{
-  font-size:clamp(32px,6vw,62px);
-  line-height:1.05;font-weight:1000;
-  margin:12px 0;
-}
+.heading small{color:#aaa;letter-spacing:5px;font-size:10px;font-weight:bold}
+.heading h2{font-size:clamp(32px,6vw,62px);line-height:1.05;font-weight:1000;margin:12px 0}
 .heading p{color:#999}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:20px;
-}
-.card{
-  background:linear-gradient(145deg,#181818,#090909);
-  border:1px solid #292929;
-  transition:.3s;overflow:hidden;
-}
-.card:hover{
-  transform:translateY(-8px);
-  border-color:#aaa;
-}
-.card img{
-  width:100%;height:250px;
-  object-fit:cover;filter:grayscale(100%);
-  display:block;transition:.4s;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:linear-gradient(145deg,#181818,#090909);border:1px solid #292929;transition:.3s;overflow:hidden}
+.card:hover{transform:translateY(-8px);border-color:#aaa}
+.card img{width:100%;height:250px;object-fit:cover;filter:grayscale(100%);display:block;transition:.4s}
 .card:hover img{filter:grayscale(0);transform:scale(1.04)}
 .card-body{padding:23px}
 .card small{color:#888;letter-spacing:3px;font-size:10px}
 .card h3{font-size:22px;font-weight:1000;margin:8px 0}
 .card p{font-size:14px;color:#aaa}
-.stage{
-  text-align:center;
-  background:
-  linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.92)),
-  url("https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1600") center/cover;
-  border-top:1px solid #333;
-  border-bottom:1px solid #333;
-}
-.stage h2{
-  font-size:clamp(42px,8vw,85px);
-  font-weight:1000;line-height:1;
-}
-.stage p{
-  color:#ccc;max-width:620px;
-  margin:20px auto 30px;
-}
-.statement{
-  background:#e9e9e9;color:#050505;
-  text-align:center;padding:70px 8%;
-}
-.statement h2{
-  font-size:clamp(30px,6vw,65px);
-  font-weight:1000;line-height:1;
-}
-.statement p{
-  margin-top:15px;letter-spacing:4px;
-  font-size:11px;font-weight:bold;
-}
+.stage{text-align:center;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.92)),url("https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1600") center/cover;border-top:1px solid #333;border-bottom:1px solid #333}
+.stage h2{font-size:clamp(42px,8vw,85px);font-weight:1000;line-height:1}
+.stage p{color:#ccc;max-width:620px;margin:20px auto 30px}
+.statement{background:#e9e9e9;color:#050505;text-align:center;padding:70px 8%}
+.statement h2{font-size:clamp(30px,6vw,65px);font-weight:1000;line-height:1}
+.statement p{margin-top:15px;letter-spacing:4px;font-size:11px;font-weight:bold}
 .submit{background:#0d0d0d}
-form{
-  max-width:650px;margin:auto;
-  display:grid;gap:15px;
-}
-label{
-  color:#ccc;
-  font-size:13px;
-  font-weight:bold;
-}
-input,select,textarea{
-  width:100%;padding:17px;
-  color:white;background:#080808;
-  border:1px solid #444;
-  font-size:15px;outline:none;
-}
+form{max-width:650px;margin:auto;display:grid;gap:15px}
+label{color:#ccc;font-size:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:17px;color:white;background:#080808;border:1px solid #444;font-size:15px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:white}
 select option{background:#080808;color:white}
 textarea{min-height:120px;resize:vertical}
 form button{cursor:pointer}
-#submissionStatus,#loginStatus,#dashboardStatus{
-  color:#ccc;
-  text-align:center;
-  font-size:13px;
-  overflow-wrap:anywhere;
-  margin-top:10px;
-}
-.owner-section{
-  background:#080808;
-  border-top:1px solid #292929;
-}
-.owner-box{
-  max-width:850px;
-  margin:auto;
-  padding:28px;
-  background:#101010;
-  border:1px solid #777;
-}
-.owner-box h3{
-  text-align:center;
-  margin-bottom:18px;
-  letter-spacing:2px;
-}
+#submissionStatus,#loginStatus,#dashboardStatus,#resetStatus{color:#ccc;text-align:center;font-size:13px;overflow-wrap:anywhere;margin-top:10px}
+.owner-section{background:#080808;border-top:1px solid #292929}
+.owner-box{max-width:850px;margin:auto;padding:28px;background:#101010;border:1px solid #777}
+.owner-box h3{text-align:center;margin-bottom:18px;letter-spacing:2px}
 .owner-box form{max-width:500px}
 .owner-box .button{width:100%}
-.dashboard-tools{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin:20px 0;
-}
+.text-button{background:none;border:0;color:white;text-decoration:underline;cursor:pointer;font-size:13px;padding:10px}
+.dashboard-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0}
 .dashboard-tools .button{margin:0}
-.submission-card{
-  background:#080808;
-  border:1px solid #444;
-  padding:18px;
-  margin:14px 0;
-  overflow-wrap:anywhere;
-}
-.submission-card h4{
-  color:white;
-  font-size:18px;
-  margin-bottom:10px;
-}
-.submission-card p{
-  color:#bbb;
-  font-size:13px;
-  margin:7px 0;
-}
-.submission-card a{
-  color:#fff;
-  text-decoration:underline;
-  overflow-wrap:anywhere;
-}
+.submission-card{background:#080808;border:1px solid #444;padding:18px;margin:14px 0;overflow-wrap:anywhere}
+.submission-card h4{color:white;font-size:18px;margin-bottom:10px}
+.submission-card p{color:#bbb;font-size:13px;margin:7px 0}
+.submission-card a{color:#fff;text-decoration:underline;overflow-wrap:anywhere}
 .hidden{display:none!important}
-footer{
-  padding:55px 8%;text-align:center;
-  background:#030303;border-top:1px solid #292929;
-}
+footer{padding:55px 8%;text-align:center;background:#030303;border-top:1px solid #292929}
 footer .logo{font-size:28px;margin-bottom:12px}
 footer p{font-size:12px;color:#888;margin:7px}
 .social{margin-top:20px;color:#ddd;font-size:12px;letter-spacing:2px}
 @media(max-width:650px){
- header{flex-direction:column;padding:15px}
- nav{justify-content:center;gap:13px}
- .hero{min-height:610px;padding:70px 7%}
- h1{letter-spacing:-2px}
- section{padding:70px 7%}
- .owner-box{padding:18px}
+header{flex-direction:column;padding:15px}
+nav{justify-content:center;gap:13px}
+.hero{min-height:610px;padding:70px 7%}
+h1{letter-spacing:-2px}
+section{padding:70px 7%}
+.owner-box{padding:18px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <a class="logo" href="#home">NKOMAZI <span>VLOG.</span></a>
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#artists">ARTISTS</a>
-    <a href="#stage">LIVE STAGE</a>
-    <a href="#about">ABOUT</a>
-    <a href="#submit">SUBMIT MUSIC</a>
-    <a href="#owner">OWNER</a>
-  </nav>
+<a class="logo" href="#home">NKOMAZI <span>VLOG.</span></a>
+<nav>
+<a href="#home">HOME</a>
+<a href="#artists">ARTISTS</a>
+<a href="#stage">LIVE STAGE</a>
+<a href="#about">ABOUT</a>
+<a href="#submit">SUBMIT MUSIC</a>
+<a href="#owner">OWNER</a>
+</nav>
 </header>
 
 <main>
-
 <section class="hero" id="home">
-  <div class="hero-content">
-    <div class="kicker">INDEPENDENT MUSIC • GLOBAL CULTURE</div>
-    <h1>YOUR MUSIC.<br><span class="chrome">YOUR CHOICE.</span><br>YOUR STAGE.</h1>
-    <p>
-      This is more than a platform. This is a movement.
-      Discover the next generation of artists, sounds,
-      performers and music culture.
-    </p>
-    <a href="#submit" class="button">DROP YOUR MUSIC NOW ↗</a>
-    <a href="#artists" class="button dark">EXPLORE THE MOVEMENT</a>
-  </div>
+<div class="hero-content">
+<div class="kicker">INDEPENDENT MUSIC • GLOBAL CULTURE</div>
+<h1>YOUR MUSIC.<br><span class="chrome">YOUR CHOICE.</span><br>YOUR STAGE.</h1>
+<p>This is more than a platform. This is a movement. Discover the next generation of artists, sounds, performers and music culture.</p>
+<a href="#submit" class="button">DROP YOUR MUSIC NOW ↗</a>
+<a href="#artists" class="button dark">EXPLORE THE MOVEMENT</a>
+</div>
 </section>
 
 <div class="ticker">
-  <span>★ YOUR MUSIC. YOUR CHOICE. YOUR STAGE.</span>
-  <span>★ TALENT HAS NO LIMITS.</span>
-  <span>★ FROM THE STREETS TO THE WORLD.</span>
+<span>★ YOUR MUSIC. YOUR CHOICE. YOUR STAGE.</span>
+<span>★ TALENT HAS NO LIMITS.</span>
+<span>★ FROM THE STREETS TO THE WORLD.</span>
 </div>
 
 <section id="artists">
-  <div class="heading">
-    <small>DISCOVER THE NEXT BIG THING</small>
-    <h2>THE ARTIST SPOTLIGHT.</h2>
-    <p>Fresh talent deserves a global stage.</p>
-  </div>
-
-  <div class="grid">
-    <article class="card">
-      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900" alt="Singer performing">
-      <div class="card-body">
-        <small>01 / NEW VOICES</small>
-        <h3>UPCOMING ARTISTS</h3>
-        <p>Meet the independent artists building tomorrow's sound.</p>
-      </div>
-    </article>
-
-    <article class="card">
-      <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=900" alt="Music festival crowd">
-      <div class="card-body">
-        <small>02 / FRESH SOUND</small>
-        <h3>NEW RELEASES</h3>
-        <p>New tracks, fresh projects and sounds worth discovering.</p>
-      </div>
-    </article>
-
-    <article class="card">
-      <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900" alt="DJ performing">
-      <div class="card-body">
-        <small>03 / BEHIND THE SOUND</small>
-        <h3>DJS & PRODUCERS</h3>
-        <p>Respect the creators moving the culture forward.</p>
-      </div>
-    </article>
-  </div>
+<div class="heading">
+<small>DISCOVER THE NEXT BIG THING</small>
+<h2>THE ARTIST SPOTLIGHT.</h2>
+<p>Fresh talent deserves a global stage.</p>
+</div>
+<div class="grid">
+<article class="card">
+<img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900" alt="Singer performing">
+<div class="card-body"><small>01 / NEW VOICES</small><h3>UPCOMING ARTISTS</h3><p>Meet the independent artists building tomorrow's sound.</p></div>
+</article>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=900" alt="Music festival crowd">
+<div class="card-body"><small>02 / FRESH SOUND</small><h3>NEW RELEASES</h3><p>New tracks, fresh projects and sounds worth discovering.</p></div>
+</article>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900" alt="DJ performing">
+<div class="card-body"><small>03 / BEHIND THE SOUND</small><h3>DJS & PRODUCERS</h3><p>Respect the creators moving the culture forward.</p></div>
+</article>
+</div>
 </section>
 
 <section class="stage" id="stage">
-  <div class="kicker">LIGHTS. CAMERA. ENERGY.</div>
-  <h2>OWN THE<br><span class="chrome">STAGE.</span></h2>
-  <p>
-    Live performances. Music videos. Artist stories.
-    We want to see the talent, the passion and the people
-    making the culture move.
-  </p>
-  <a href="#submit" class="button">GET FEATURED ↗</a>
+<div class="kicker">LIGHTS. CAMERA. ENERGY.</div>
+<h2>OWN THE<br><span class="chrome">STAGE.</span></h2>
+<p>Live performances. Music videos. Artist stories. We want to see the talent, the passion and the people making the culture move.</p>
+<a href="#submit" class="button">GET FEATURED ↗</a>
 </section>
 
 <section id="about">
-  <div class="heading">
-    <small>THIS IS NKOMAZI VLOG</small>
-    <h2>MORE THAN MUSIC.</h2>
-    <p>A platform for talent, creativity and opportunity.</p>
-  </div>
-
-  <div class="grid">
-    <div class="card"><div class="card-body">
-      <small>01</small>
-      <h3>ARTIST PROMOTION</h3>
-      <p>Give your music an opportunity to reach new listeners.</p>
-    </div></div>
-
-    <div class="card"><div class="card-body">
-      <small>02</small>
-      <h3>VISUAL CULTURE</h3>
-      <p>Showcase music videos, creative projects and visuals.</p>
-    </div></div>
-
-    <div class="card"><div class="card-body">
-      <small>03</small>
-      <h3>LIVE TALENT</h3>
-      <p>Celebrate performers, DJs and the music community.</p>
-    </div></div>
-  </div>
+<div class="heading">
+<small>THIS IS NKOMAZI VLOG</small>
+<h2>MORE THAN MUSIC.</h2>
+<p>A platform for talent, creativity and opportunity.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="card-body"><small>01</small><h3>ARTIST PROMOTION</h3><p>Give your music an opportunity to reach new listeners.</p></div></div>
+<div class="card"><div class="card-body"><small>02</small><h3>VISUAL CULTURE</h3><p>Showcase music videos, creative projects and visuals.</p></div></div>
+<div class="card"><div class="card-body"><small>03</small><h3>LIVE TALENT</h3><p>Celebrate performers, DJs and the music community.</p></div></div>
+</div>
 </section>
 
 <div class="statement">
-  <h2>DON'T JUST MAKE MUSIC.<br>MAKE HISTORY.</h2>
-  <p>THE WORLD NEEDS TO HEAR YOU.</p>
+<h2>DON'T JUST MAKE MUSIC.<br>MAKE HISTORY.</h2>
+<p>THE WORLD NEEDS TO HEAR YOU.</p>
 </div>
 
 <section class="submit" id="submit">
-  <div class="heading">
-    <small>YOUR MOMENT STARTS HERE</small>
-    <h2>DROP YOUR MUSIC.</h2>
-    <p>Send your music link and introduce yourself to Nkomazi Vlog.</p>
-  </div>
+<div class="heading">
+<small>YOUR MOMENT STARTS HERE</small>
+<h2>DROP YOUR MUSIC.</h2>
+<p>Send your music link and introduce yourself to Nkomazi Vlog.</p>
+</div>
+<form id="artistForm">
+<label for="artistName">Artist / Stage Name</label>
+<input id="artistName" type="text" maxlength="100" placeholder="ARTIST / STAGE NAME" required>
 
-  <form id="artistForm">
-    <label for="artistName">Artist / Stage Name</label>
-    <input id="artistName" type="text" maxlength="100" placeholder="ARTIST / STAGE NAME" required>
+<label for="songTitle">Song Title</label>
+<input id="songTitle" type="text" maxlength="200" placeholder="YOUR SONG TITLE" required>
 
-    <label for="artistEmail">Email Address</label>
-    <input id="artistEmail" type="email" maxlength="200" placeholder="EMAIL ADDRESS" required>
+<label for="artistEmail">Email Address</label>
+<input id="artistEmail" type="email" maxlength="200" placeholder="EMAIL ADDRESS" required>
 
-    <label for="genre">Music Genre</label>
-    <select id="genre" required>
-      <option value="">SELECT YOUR GENRE</option>
-      <option>Hip Hop</option>
-      <option>Amapiano</option>
-      <option>Afro Pop</option>
-      <option>Gqom</option>
-      <option>House</option>
-      <option>R&B</option>
-      <option>Gospel</option>
-      <option>Maskandi</option>
-      <option>Other</option>
-    </select>
+<label for="genre">Music Genre</label>
+<select id="genre" required>
+<option value="">SELECT YOUR GENRE</option>
+<option>Hip Hop</option>
+<option>Amapiano</option>
+<option>Afro Pop</option>
+<option>Gqom</option>
+<option>House</option>
+<option>R&B</option>
+<option>Gospel</option>
+<option>Maskandi</option>
+<option>Other</option>
+</select>
 
-    <label for="musicLink">Music Link</label>
-    <input id="musicLink" type="url" maxlength="1000" placeholder="YOUR AUDIOMACK / YOUTUBE / SPOTIFY LINK" required>
+<label for="musicLink">Music Link</label>
+<input id="musicLink" type="url" maxlength="1000" placeholder="YOUR AUDIOMACK / YOUTUBE / SPOTIFY LINK" required>
 
-    <label for="artistMessage">Tell Us Your Story</label>
-    <textarea id="artistMessage" maxlength="2000" placeholder="TELL US YOUR STORY..."></textarea>
+<label for="artistMessage">Tell Us Your Story</label>
+<textarea id="artistMessage" maxlength="2000" placeholder="TELL US YOUR STORY..."></textarea>
 
-    <button class="button" id="submitButton" type="submit">SEND MY MUSIC ↗</button>
-    <p id="submissionStatus" role="status"></p>
-  </form>
+<button class="button" id="submitButton" type="submit">SEND MY MUSIC ↗</button>
+<p id="submissionStatus" role="status"></p>
+</form>
 </section>
 
 <section class="owner-section" id="owner">
-  <div class="heading">
-    <small>PRIVATE ADMINISTRATION</small>
-    <h2>OWNER ACCESS.</h2>
-    <p>Private login for the Nkomazi Vlog owner.</p>
-  </div>
+<div class="heading">
+<small>PRIVATE ADMINISTRATION</small>
+<h2>OWNER ACCESS.</h2>
+<p>Private login for the Nkomazi Vlog owner.</p>
+</div>
 
-  <div class="owner-box">
-    <div id="loginArea">
-      <h3>👑 NKOMAZI VLOG OWNER LOGIN</h3>
+<div class="owner-box">
+<div id="loginArea">
+<h3>👑 NKOMAZI VLOG OWNER LOGIN</h3>
+<form id="loginForm">
+<label for="ownerEmail">Owner Email</label>
+<input id="ownerEmail" type="email" placeholder="OWNER EMAIL" required>
+<label for="ownerPassword">Password</label>
+<input id="ownerPassword" type="password" placeholder="PASSWORD" required>
+<button class="button" id="loginButton" type="submit">LOGIN TO DASHBOARD</button>
+<button class="text-button" id="forgotPasswordButton" type="button">FORGOT PASSWORD?</button>
+<p id="loginStatus" role="status"></p>
+</form>
+</div>
 
-      <form id="loginForm">
-        <label for="ownerEmail">Owner Email</label>
-        <input id="ownerEmail" type="email" placeholder="OWNER EMAIL" required>
+<div id="resetArea" class="hidden">
+<h3>🔐 CREATE A NEW PASSWORD</h3>
+<form id="resetForm">
+<label for="newPassword">New Password</label>
+<input id="newPassword" type="password" minlength="8" placeholder="ENTER NEW PASSWORD" required>
+<label for="confirmPassword">Confirm New Password</label>
+<input id="confirmPassword" type="password" minlength="8" placeholder="CONFIRM NEW PASSWORD" required>
+<button class="button" id="resetButton" type="submit">SAVE NEW PASSWORD</button>
+<p id="resetStatus" role="status"></p>
+</form>
+</div>
 
-        <label for="ownerPassword">Password</label>
-        <input id="ownerPassword" type="password" placeholder="PASSWORD" required>
-
-        <button class="button" id="loginButton" type="submit">LOGIN TO DASHBOARD</button>
-        <p id="loginStatus" role="status"></p>
-      </form>
-    </div>
-
-    <div id="dashboardArea" class="hidden">
-      <h3>👑 OWNER DASHBOARD</h3>
-      <p style="text-align:center;color:#aaa">Manage artist music submissions</p>
-
-      <div class="dashboard-tools">
-        <button class="button" id="refreshButton" type="button">REFRESH SUBMISSIONS</button>
-        <button class="button dark" id="logoutButton" type="button">LOG OUT</button>
-      </div>
-
-      <p id="dashboardStatus" role="status"></p>
-      <div id="submissionsList"></div>
-    </div>
-  </div>
+<div id="dashboardArea" class="hidden">
+<h3>👑 OWNER DASHBOARD</h3>
+<p style="text-align:center;color:#aaa">Manage artist music submissions</p>
+<div class="dashboard-tools">
+<button class="button" id="refreshButton" type="button">REFRESH SUBMISSIONS</button>
+<button class="button dark" id="logoutButton" type="button">LOG OUT</button>
+</div>
+<p id="dashboardStatus" role="status"></p>
+<div id="submissionsList"></div>
+</div>
+</div>
 </section>
-
 </main>
 
 <footer>
-  <div class="logo">NKOMAZI <span class="chrome">VLOG.</span></div>
-  <p>YOUR MUSIC. YOUR CHOICE. YOUR STAGE.</p>
-  <div class="social">MUSIC • CULTURE • TALENT • MOVEMENT</div>
-  <p>© <span id="year"></span> NKOMAZI VLOG. ALL RIGHTS RESERVED.</p>
+<div class="logo">NKOMAZI <span class="chrome">VLOG.</span></div>
+<p>YOUR MUSIC. YOUR CHOICE. YOUR STAGE.</p>
+<div class="social">MUSIC • CULTURE • TALENT • MOVEMENT</div>
+<p>© <span id="year"></span> NKOMAZI VLOG. ALL RIGHTS RESERVED.</p>
 </footer>
 
 <script>
 "use strict";
 
-// 1. SUPABASE CONNECTION
+// SUPABASE CONNECTION
 const SUPABASE_URL = "https://rwxgvgoimwdhzlhrxiwh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_9cVXnBpadwFRJcURwyLKiA_njDfMGy4";
 
@@ -486,9 +276,10 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const $ = id => document.getElementById(id);
 
-// 2. CHECK THAT MUSIC LINKS ARE SAFE WEB LINKS
+$("year").textContent = new Date().getFullYear();
+
 function safeWebLink(value) {
   try {
     const url = new URL(value);
@@ -499,71 +290,64 @@ function safeWebLink(value) {
   return null;
 }
 
-// 3. ARTIST SUBMISSION DIRECTLY TO SUPABASE
-const artistForm = document.getElementById("artistForm");
-const submissionStatus = document.getElementById("submissionStatus");
-const submitButton = document.getElementById("submitButton");
-
-artistForm.addEventListener("submit", async function(event) {
+// ARTIST SUBMISSION
+$("artistForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  submitButton.disabled = true;
-  submissionStatus.textContent = "Sending your music...";
+  const button = $("submitButton");
+  const status = $("submissionStatus");
+  button.disabled = true;
+  status.textContent = "Sending your music...";
 
-  const artistName = document.getElementById("artistName").value.trim();
-  const artistEmail = document.getElementById("artistEmail").value.trim();
-  const genre = document.getElementById("genre").value;
-  const musicLink = safeWebLink(document.getElementById("musicLink").value.trim());
-  const artistMessage = document.getElementById("artistMessage").value.trim();
+  const musicLink = safeWebLink($("musicLink").value.trim());
 
   if (!musicLink) {
-    submissionStatus.textContent = "Please enter a valid music link starting with https:// or http://.";
-    submitButton.disabled = false;
+    status.textContent = "Please enter a valid music link.";
+    button.disabled = false;
     return;
   }
 
+  const submission = {
+    artist_name: $("artistName").value.trim(),
+    song_title: $("songTitle").value.trim(),
+    email: $("artistEmail").value.trim(),
+    music_link: musicLink,
+    genre: $("genre").value,
+    message: $("artistMessage").value.trim()
+  };
+
   try {
-    const { data: sessionData } = await supabaseClient.auth.getSession();
-
-    const submission = {
-      user_id: sessionData.session?.user?.id ?? null,
-      artist_name: artistName,
-      email: artistEmail,
-      music_link: musicLink,
-      message: "Genre: " + genre + "\n" + artistMessage
-    };
-
     const { error } = await supabaseClient
-      .from("music_submissions")
+      .from("artist_submissions")
       .insert([submission]);
 
     if (error) throw error;
 
-    submissionStatus.textContent = "SUCCESS! Your music has been submitted to Nkomazi Vlog.";
-    artistForm.reset();
+    status.textContent = "SUCCESS! Your music has been submitted to Nkomazi Vlog.";
+    $("artistForm").reset();
 
   } catch (error) {
     console.error("Submission error:", error);
-    submissionStatus.textContent = "Submission failed: " + error.message;
+    status.textContent = "Submission failed: " + error.message;
   } finally {
-    submitButton.disabled = false;
+    button.disabled = false;
   }
 });
 
-// 4. OWNER DASHBOARD ELEMENTS
-const loginForm = document.getElementById("loginForm");
-const loginArea = document.getElementById("loginArea");
-const dashboardArea = document.getElementById("dashboardArea");
-const loginStatus = document.getElementById("loginStatus");
-const dashboardStatus = document.getElementById("dashboardStatus");
-const submissionsList = document.getElementById("submissionsList");
+// OWNER DASHBOARD ELEMENTS
+const loginArea = $("loginArea");
+const dashboardArea = $("dashboardArea");
+const resetArea = $("resetArea");
+const loginStatus = $("loginStatus");
+const dashboardStatus = $("dashboardStatus");
+const submissionsList = $("submissionsList");
 
-// 5. VERIFY OWNER ACCESS ON THE SERVER
+// VERIFY OWNER
 async function verifyOwner() {
   const { data, error } = await supabaseClient.rpc("is_hub_owner");
 
   if (error) {
-    throw new Error("Owner permission setup is not ready: " + error.message);
+    throw new Error("Owner permission setup problem: " + error.message);
   }
 
   if (data !== true) {
@@ -571,31 +355,30 @@ async function verifyOwner() {
   }
 }
 
-// 6. SHOW OWNER DASHBOARD
+// SHOW DASHBOARD
 async function showDashboard() {
   await verifyOwner();
-
   loginArea.classList.add("hidden");
+  resetArea.classList.add("hidden");
   dashboardArea.classList.remove("hidden");
-
   await loadSubmissions();
 }
 
-// 7. OWNER LOGIN
-loginForm.addEventListener("submit", async function(event) {
+// OWNER LOGIN
+$("loginForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const loginButton = document.getElementById("loginButton");
-  loginButton.disabled = true;
+  const button = $("loginButton");
+  button.disabled = true;
   loginStatus.textContent = "Checking your login...";
 
   try {
-    const email = document.getElementById("ownerEmail").value.trim();
-    const password = document.getElementById("ownerPassword").value;
+    const email = $("ownerEmail").value.trim();
+    const password = $("ownerPassword").value;
 
     const { error } = await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
+      email,
+      password
     });
 
     if (error) throw error;
@@ -607,11 +390,99 @@ loginForm.addEventListener("submit", async function(event) {
     await supabaseClient.auth.signOut();
     loginStatus.textContent = error.message;
   } finally {
-    loginButton.disabled = false;
+    button.disabled = false;
   }
 });
 
-// 8. LOAD ARTIST SUBMISSIONS
+// FORGOT PASSWORD
+$("forgotPasswordButton").addEventListener("click", async function() {
+  const email = $("ownerEmail").value.trim();
+
+  if (!email) {
+    loginStatus.textContent = "Enter your owner email address first.";
+    $("ownerEmail").focus();
+    return;
+  }
+
+  const button = $("forgotPasswordButton");
+  button.disabled = true;
+  loginStatus.textContent = "Sending password recovery email...";
+
+  try {
+    const redirectTo = window.location.origin + window.location.pathname;
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(
+      email,
+      { redirectTo }
+    );
+
+    if (error) throw error;
+
+    loginStatus.textContent = "Recovery email sent. Check your inbox.";
+
+  } catch (error) {
+    loginStatus.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// HANDLE PASSWORD RECOVERY
+supabaseClient.auth.onAuthStateChange(async function(event, session) {
+  if (event === "PASSWORD_RECOVERY") {
+    loginArea.classList.add("hidden");
+    dashboardArea.classList.add("hidden");
+    resetArea.classList.remove("hidden");
+    $("resetStatus").textContent = "Enter your new password below.";
+  }
+});
+
+// SAVE NEW PASSWORD
+$("resetForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const password = $("newPassword").value;
+  const confirm = $("confirmPassword").value;
+  const button = $("resetButton");
+  const status = $("resetStatus");
+
+  if (password.length < 8) {
+    status.textContent = "Password must be at least 8 characters.";
+    return;
+  }
+
+  if (password !== confirm) {
+    status.textContent = "Passwords do not match.";
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Saving your new password...";
+
+  try {
+    const { error } = await supabaseClient.auth.updateUser({
+      password: password
+    });
+
+    if (error) throw error;
+
+    status.textContent = "Password updated successfully. You can now log in.";
+
+    await supabaseClient.auth.signOut();
+
+    resetArea.classList.add("hidden");
+    loginArea.classList.remove("hidden");
+    $("loginStatus").textContent = "Your password has been changed. Log in with your new password.";
+    $("resetForm").reset();
+
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// LOAD ARTIST SUBMISSIONS
 async function loadSubmissions() {
   dashboardStatus.textContent = "Loading submissions...";
   submissionsList.replaceChildren();
@@ -620,8 +491,9 @@ async function loadSubmissions() {
     await verifyOwner();
 
     const { data, error } = await supabaseClient
-      .from("music_submissions")
+      .from("artist_submissions")
       .select("*")
+      .order("created_at", { ascending: false })
       .limit(100);
 
     if (error) throw error;
@@ -641,13 +513,25 @@ async function loadSubmissions() {
       title.textContent = item.artist_name || "Artist submission";
       card.appendChild(title);
 
+      const song = document.createElement("p");
+      song.textContent = "Song: " + (item.song_title || "Not provided");
+      card.appendChild(song);
+
       const email = document.createElement("p");
       email.textContent = "Email: " + (item.email || "Not provided");
       card.appendChild(email);
 
+      const genre = document.createElement("p");
+      genre.textContent = "Genre: " + (item.genre || "Not provided");
+      card.appendChild(genre);
+
       const message = document.createElement("p");
       message.textContent = "Message: " + (item.message || "No message");
       card.appendChild(message);
+
+      const submissionStatus = document.createElement("p");
+      submissionStatus.textContent = "Status: " + (item.status || "Pending");
+      card.appendChild(submissionStatus);
 
       const musicLink = safeWebLink(item.music_link || "");
 
@@ -669,11 +553,11 @@ async function loadSubmissions() {
   }
 }
 
-// 9. REFRESH BUTTON
-document.getElementById("refreshButton").addEventListener("click", loadSubmissions);
+// REFRESH
+$("refreshButton").addEventListener("click", loadSubmissions);
 
-// 10. LOG OUT
-document.getElementById("logoutButton").addEventListener("click", async function() {
+// LOG OUT
+$("logoutButton").addEventListener("click", async function() {
   const { error } = await supabaseClient.auth.signOut();
 
   if (error) {
@@ -683,14 +567,19 @@ document.getElementById("logoutButton").addEventListener("click", async function
 
   dashboardArea.classList.add("hidden");
   loginArea.classList.remove("hidden");
-  loginForm.reset();
+  $("loginForm").reset();
   loginStatus.textContent = "You have logged out.";
   submissionsList.replaceChildren();
 });
 
-// 11. CHECK EXISTING LOGIN WHEN PAGE OPENS
+// CHECK EXISTING SESSION
 async function checkExistingOwnerSession() {
-  const { data } = await supabaseClient.auth.getSession();
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    loginStatus.textContent = error.message;
+    return;
+  }
 
   if (data.session) {
     try {
@@ -703,65 +592,6 @@ async function checkExistingOwnerSession() {
 }
 
 checkExistingOwnerSession();
-</script>
-
-<section id="artist-submissions" style="background:#111;color:white;padding:25px;margin:20px;border:1px solid gold;border-radius:12px;">
-  <h2 style="color:gold;">🎵 ARTIST SUBMISSIONS</h2>
-  <p>Manage music submitted by artists.</p>
-
-  <button onclick="loadArtistSubmissions()" style="padding:12px;background:gold;border:0;border-radius:6px;font-weight:bold;">
-    Refresh Submissions
-  </button>
-
-  <div id="submission-list" style="margin-top:20px;">
-    Loading submissions...
-  </div>
-</section>
-
-<script>
-async function loadArtistSubmissions() {
-  const list = document.getElementById("submission-list");
-
-  if (!window.hubSupabase) {
-    list.textContent = "Supabase connection is not configured yet.";
-    return;
-  }
-
-  const { data, error } = await window.hubSupabase
-    .from("artist_submissions")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    list.textContent = "Error: " + error.message;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    list.textContent = "No artist submissions yet.";
-    return;
-  }
-
-  list.innerHTML = "";
-
-  data.forEach(item => {
-    const card = document.createElement("div");
-    card.style.cssText =
-      "background:#222;padding:15px;margin:12px 0;border-radius:8px;";
-
-    const artist = document.createElement("h3");
-    artist.textContent = item.artist_name || "Unknown artist";
-
-    const song = document.createElement("p");
-    song.textContent = "Song: " + (item.song_title || "Not provided");
-
-    const status = document.createElement("p");
-    status.textContent = "Status: " + (item.status || "Pending");
-
-    card.append(artist, song, status);
-    list.appendChild(card);
-  });
-}
 </script>
 
 </body>
