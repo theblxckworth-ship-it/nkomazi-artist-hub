@@ -705,5 +705,64 @@ async function checkExistingOwnerSession() {
 checkExistingOwnerSession();
 </script>
 
+<section id="artist-submissions" style="background:#111;color:white;padding:25px;margin:20px;border:1px solid gold;border-radius:12px;">
+  <h2 style="color:gold;">🎵 ARTIST SUBMISSIONS</h2>
+  <p>Manage music submitted by artists.</p>
+
+  <button onclick="loadArtistSubmissions()" style="padding:12px;background:gold;border:0;border-radius:6px;font-weight:bold;">
+    Refresh Submissions
+  </button>
+
+  <div id="submission-list" style="margin-top:20px;">
+    Loading submissions...
+  </div>
+</section>
+
+<script>
+async function loadArtistSubmissions() {
+  const list = document.getElementById("submission-list");
+
+  if (!window.hubSupabase) {
+    list.textContent = "Supabase connection is not configured yet.";
+    return;
+  }
+
+  const { data, error } = await window.hubSupabase
+    .from("artist_submissions")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "Error: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.textContent = "No artist submissions yet.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(item => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:#222;padding:15px;margin:12px 0;border-radius:8px;";
+
+    const artist = document.createElement("h3");
+    artist.textContent = item.artist_name || "Unknown artist";
+
+    const song = document.createElement("p");
+    song.textContent = "Song: " + (item.song_title || "Not provided");
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + (item.status || "Pending");
+
+    card.append(artist, song, status);
+    list.appendChild(card);
+  });
+}
+</script>
+
 </body>
 </html>
